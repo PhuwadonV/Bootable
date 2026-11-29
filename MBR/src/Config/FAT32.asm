@@ -1,0 +1,13 @@
+%XDEFINE BS_OEMName  "MSDOS5.0"
+%XDEFINE BS_VolLab   "BOOTABLE   "
+
+BPB_SecPerClus  EQU 0x2
+BPB_RsvdSecCnt  EQU 0x10
+BPB_NumFATs     EQU 0x2
+BPB_TotSec32    EQU 0x2040C
+BPB_FATSz       EQU 0x200
+
+FSI_Free_Count  EQU 0xFFFD
+FSI_Nxt_Free    EQU 0x3
+
+%XDEFINE VolumeLabel  "BOOTABLE   "
