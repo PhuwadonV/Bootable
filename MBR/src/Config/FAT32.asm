@@ -7,7 +7,7 @@ BPB_NumFATs     EQU 0x2
 BPB_TotSec32    EQU 0x2040C
 BPB_FATSz       EQU 0x200
 
-FSI_Free_Count  EQU 0xFFFD
-FSI_Nxt_Free    EQU 0x3
+FSI_Free_Count  EQU 0xFFFB
+FSI_Nxt_Free    EQU 0x5
 
 %XDEFINE VolumeLabel  "BOOTABLE   "

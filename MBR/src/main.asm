@@ -24,6 +24,19 @@ DB BPB_BytsPerSec * 4 DUP 0    ; Sector 8 - 11
 
 %ASSIGN FAT32.DataUsed 0
 
-%INCLUDE "DIR/Root.asm"
+DIR.Root.begin:
+    %INCLUDE "DIR/Root.asm"               ; Sector 1,040 - 1,041
+DIR.Root.end:
+%ASSIGN FAT32.DataUsed FAT32.DataUsed + (DIR.Root.end - DIR.Root.begin)
+
+DIR.Root.Bootable.begin:
+    %INCLUDE "DIR/Bootable/Bootable.asm"  ; Sector 1,042 - 1,043
+DIR.Root.Bootable.end:
+%ASSIGN FAT32.DataUsed FAT32.DataUsed + (DIR.Root.Bootable.end - DIR.Root.Bootable.begin)
+
+File.Bootable.Test.begin:
+    INCBIN "File/Bootable/Test.txt"       ; Sector 1,044 - 1,045
+File.Bootable.Test.end:
+%ASSIGN FAT32.DataUsed FAT32.DataUsed + (File.Bootable.Test.end - File.Bootable.Test.begin)
 
 DB (BPB_TotSec32 - BPB_RsvdSecCnt - BPB_FATSz * BPB_NumFATs) * 0x200 - FAT32.DataUsed DUP 0
